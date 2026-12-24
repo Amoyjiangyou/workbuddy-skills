@@ -1,0 +1,638 @@
+{
+  "_meta": {
+    "采集日期": "2026-12-16",
+    "采集方式": "本机已装技能 frontmatter 全量 harvest（36）+ 技能市场按品类搜索候选原文（19）；补充 GitHub 高分样本命名/简介写法特征 9 条（报告 §8.5，2026-12-20）",
+    "口径": "样本用于命名/简介句式归纳参考，非全市场普查；市场候选含未安装包，description 以搜索返回原文为准；GitHub 样本只入命名与句式特征，原始 README 不入包",
+    "用途": "起名与简介撰写时的句式参照库；判据（红线）不依赖语料，语料只支撑风格与结构统计"
+  },
+  "samples": [
+    {
+      "dir": "architecture-diagram",
+      "display_name": "高保真架构图",
+      "display_name_en": "Architecture Diagram",
+      "version": "2.0.0",
+      "description": null,
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "architecture-diagram",
+      "desc_zh": ">"
+    },
+    {
+      "dir": "auth-session-scrape",
+      "display_name": "登录态采集斥候 · 登录后才能看的数据怎么采",
+      "display_name_en": "Session Scout · Scrape What Is Behind Login",
+      "version": "3.3.1",
+      "description": "登录后才能看到的数据采集（订单、评价、私信、关注列表），接口带签名（h5st、x-s、sign）直连就 444/Forbidden/空体时的解法：不造签名，驱动本机已登录的 Edge/Chrome 持久化会话，让页面自己发请求，拦截响应落盘。触发场景：用户说「登录后才能看的数据怎么采」「签名接口直连就 444」「复用扫码登录态采集」「帮我采 XX 的订单/评价，页面要登录」时使用。先验登录态再动手；200 不等于到手，必须验响应体字段；HTML 壳/iframe 打不通就如实标遗留；验证码、登录过期、强挑战如实报障碍，不硬闯。只采有权访问的公开或授权内容，凭据落统一 profile 目录，用完按授权清理。单篇笔记/视频解析与批量搜索列表采集不走本技能（批量采集需要分页、去重与限速编排，不在本技能范围）。签名算法不碰。By 厦门牌酱油。",
+      "category": "development",
+      "source": "本机已装技能",
+      "slug": "auth-session-scrape",
+      "desc_zh": "登录后才能看的数据（订单、评价、私信、关注列表），接口带签名、直连就 444？不造签名——驱动本机已登录的 Edge/Chrome，让页面自己发请求，只拦响应落盘。扫码登录一次长期复用，换项目不重扫；Edge→Chrome 自动回退，cookie 落盘不稳有 storageState 双保险；先验登录态再动手，200 不等于到手，HTML 壳/iframe 打不通就如实标遗留。签名必要性已由真站 A/B 对照验证：同一签名 URL 回放返回 code 0，删掉 w_rid 与 wts 后返回 HTTP 200 但正文拒绝访问。验证码、登录过期、强挑战如实报障碍，绝不硬闯。签名算法不碰，凭据用完按授权清理。By 厦门牌酱油。"
+    },
+    {
+      "dir": "browser-session-takeover",
+      "display_name": "借身",
+      "display_name_en": "Session Borrow",
+      "version": "2.0.1",
+      "description": "接管一个\\\"已经登录\\\"的浏览器身份：复制 profile 副本 → 用浏览器本体带调试口启动 → Playwright 连 CDP 操作。Use when 需要在需要登录的网站/后台自动化干活，而 web_fetch 和无头浏览器只能看到登录页时。不做 cookie 搬运（已验证走不通）。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "browser-session-takeover",
+      "desc_zh": "不搬 cookie，搬「浏览器本体 + profile 副本 + CDP」，原件一根手指不碰。"
+    },
+    {
+      "dir": "c-drive-cleanup-inspection",
+      "display_name": "C盘清理与巡检",
+      "display_name_en": "C Drive Cleanup & Inspection",
+      "version": "1.8.0",
+      "description": "Windows C 盘空间不足时的完整清理流程——扫描占用、识别可清理项、robocopy 备份、安全删除、验证空间与恢复电源设置。This skill should be used when the user asks to clean up the C drive, free up disk space, remove Windows.old, wipe leftover folders of uninstalled software, or investigate why disk space shrank. 触发词：清理C盘、C盘满了、释放空间、磁盘清理、空间不足、Windows.old、残留文件、不够用了、删掉不用的；另支持定期巡检——可挂平台定时任务或 Windows 任务计划做只读监控（不删文件），触发词：定期检查C盘、C盘巡检报告。分工：本技能只诊断与巡检、不执行删除；实际删除、回收站清空、会话或技能库清理，一律转 disk-space-reclaimer（磁盘空间裁决官）。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "c-drive-cleanup-inspection",
+      "desc_zh": "Windows C 盘空间不足时的完整清理流程：占用扫描、可清理项识别、卸载残留检测、robocopy 备份、安全删除、空间对账验证、电源设置恢复；另支持定期巡检（平台定时任务 / Windows 任务计划只读监控 + 跨期快照对比，不删文件）"
+    },
+    {
+      "dir": "cdp-bridge",
+      "display_name": "浏览器直连",
+      "display_name_en": "CDP Bridge",
+      "version": "1.0.0",
+      "description": "用原生 CDP 协议直连已经打开、已经登录的浏览器，绕开自动化框架对浏览器版本的硬性要求，完成只读页面侦察、表单填报与批量后台操作。当 Playwright 或 Selenium 因浏览器版本过低报协议方法不存在、或需要复用 SSO 与扫码登录态、或希望前台可见地逐步操作时使用。包内含轻量 CDP 客户端、只读侦察脚本、JS 探针与配置驱动的批量模板；不装浏览器内核、不升级浏览器、不导出凭据。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "cdp-bridge",
+      "desc_zh": "不升级浏览器、不装内核、不重新登录：用 WebSocket 直讲 CDP 1.3 驱动已运行的浏览器。附冷启动端口治理、iframe 上下文采集、只读侦察、回读校验、批量失败降级逐条、断点续跑台账等完整方法论与可运行模板，全部页面相关信息由配置注入。"
+    },
+    {
+      "dir": "chrome-session-handoff",
+      "display_name": "Chrome 登录态接管",
+      "display_name_en": "Chrome Session Handoff",
+      "version": "1.0.0",
+      "description": "复用本机 Chrome 的登录态做网页自动化（Playwright），并在后台系统里做只读侦察与表单填报。当需要自动化操作一个必须登录的网站（创作者后台、企业后台、SaaS 控制台等），而用户不希望/不能重新登录时使用。也适用于排查\"为什么读不到浏览器 Cookie\"\"为什么无法用真实配置启动自动化\"。关键词：接管登录态、复用 Cookie、Chrome 被占用、Network/Cookies 锁定、playwright launchPersistentContext 失败、后台系统侦察、自动投稿、批量提交、can_edit 只读锁定、保存与发布的区别。",
+      "category": "developer-tools",
+      "source": "本机已装技能",
+      "slug": "chrome-session-handoff",
+      "desc_zh": "复用本机 Chrome 已登录的会话做网页自动化，免去重复登录；含后台系统只读侦察、表单填报，以及「读不到 Cookie」「Chrome 被占用」类故障的排查路径。"
+    },
+    {
+      "dir": "citation-evidence-auditor",
+      "display_name": "引用核验与证据台账",
+      "display_name_en": "Citation Evidence Auditor",
+      "version": "1.1.0",
+      "description": "审计本地草稿的论断、来源快照和逐字引文并复核输出。用户要求引文核查、证据审计、证据台账或防篡改验证时使用，不用于联网检索、网页解析、语义真实性证明或自动补写来源。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "citation-evidence-auditor",
+      "desc_zh": "基于本地文本快照核对论断与引文，生成确定性证据台账、审计报告和待补来源清单。"
+    },
+    {
+      "dir": "copy-drift-check",
+      "display_name": "副本漂移检查",
+      "display_name_en": "Copy Drift Check",
+      "version": "1.0.2",
+      "description": "查「副本漂移」：同一文件名散落在多处、内容却不一致（同名不同内容 / copy drift）。凡「改了本体，别的副本漏没漏改」「某检查或报告的结论可疑，怀疑跑的是旧副本」「盘点 / 清理多份副本的目录」「给同步链做本体↔副本 md5 体检」「发布或删除前先核对副本」都用它。Detect copy drift - the same filename existing in several places with different contents; use when you changed one copy of a script/doc/config and need to prove no other copy was missed, when a check or report gives a suspicious or outdated result and you suspect it was run from a stale copy, when auditing or cleaning a layout that keeps multiple copies (repo copy vs installed copy vs per-project instance), when verifying a sync pipeline is actually in sync (authoritative copy vs mirror, by md5), or before publishing/deleting files in a duplicated layout. Also covers the two failure modes it exists to catch - a stale copy that still runs and still prints a confident but wrong conclusion, and the root cause of such misses, which is inventorying copies by known paths instead of searching by value.",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "copy-drift-check",
+      "desc_zh": "找出「同名文件散落多处、内容却不一致」的副本漂移，逐份列出路径 / 体积 / mtime / md5，供你判断哪一份是权威。适用场景：改了本体、别的副本漏没漏改；某检查或报告的结论可疑，怀疑跑的是旧副本；盘点或清理多份副本的目录；给同步链做本体↔副本的 md5 体检；发布或删除前先核对副本。只读，不写盘、不删文件、不联网。"
+    },
+    {
+      "dir": "dev-team-takeover",
+      "display_name": "AI开发接力人 · 跨团接棒续跑必备",
+      "display_name_en": "AI Dev Relay Chief · Cross-Team Takeover",
+      "version": "1.2.2",
+      "description": "团散了、会话断了、429 了，接手的人对着几千个文件发懵——这技能就是干这个的。它先只读扫一遍，几句话把情况说清楚：重心在哪、卡在哪、哪些还没闭环。然后给你三份能直接拿走的东西：一张填好事实、留你拍板的自检表；一份已经替你想透的推演，不用你重来；一份给新负责人的清单，让他把规矩写进脚本。还带个只读守卫，跑一遍就知道六条纪律做到几条。判定按需求方的要求来，不拍脑袋。触发：接手其他团、跨团接手、续跑、接棒、停摆、限流、会话中断、成员退出、新团、前任团队、旧团、团队切换、智能体切换、接续卡、接收档案、交接、接手自检。不管从零建团，也不管日常协作或清磁盘。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "dev-team-takeover",
+      "desc_zh": "上个团散了？别硬续，也别推倒重来。这技能先把盘面扫一遍，几句话让你搞明白现在什么状况：重心在哪、卡在哪、哪些还没闭环。再给你三份能单独用的东西——填好事实的自检表（判定留给你）、已经替你想完的推演（不用重来）、给新负责人的纪律清单。还有个只读守卫，跑一遍就知道六条纪律做到几条。判定按需求方的要求来，不拍脑袋。"
+    },
+    {
+      "dir": "disk-space-reclaimer",
+      "display_name": "磁盘空间裁决官",
+      "display_name_en": "Disk Space Arbiter",
+      "version": "4.14.0",
+      "description": "磁盘空间裁决官（Disk Space Arbiter，原空间回收官/判官）——判的是文件，不是你。裁决出马，先裁后删，删了必对账：WorkBuddy 磁盘空间回收与 Windows 空间瘦身安全清理，C盘满了怎么办的正确答案。一条命令八个动作：brief 清理报告（水位+扫描+逐项判定，一张表一个下一步）、purge 逐项对账地删、scan 回收站检查、sos 内存自保、ledger 卷级对账与跨期 diff、audit 执行台账与产物校验、guard 九类禁区守卫、selftest 二十五条断言。五层格局：Windows 系统层（结构项只诊断、可再生垃圾可清、大目录校验后迁移、数据根整根禁迁）、工具自吞噬层（回滚池与回收站反噬）、会话数据层两种模式（A 按 id 整清已删会话并逐文件保留用户产出；B 只清留存会话中间产物，jsonl 正文绝不碰）、应用资产层（技能库体检、三档可再生性、只隔离不删除）、贯穿机制（九类禁区、硬禁删清单、清单哈希加冷却期、逐文件判定带理由、删完必对账）。专治：C盘满了、C盘爆满变红、磁盘空间不足、空间瘦身、删了空间没回来、删完没释放、清理后空间没变、回收站清空太慢、回收站打不开、什么能永久删、哪些可以直接删、内存爆了卡死、OOM、任务管理器占用高、清理会话残留、清理中间产物和备份、会话正文丢失怎么恢复、迁移缓存或微信到别的盘、找能清理Windows的技能、不用我提示自己找、技能库占多少空间、技能装重了、迁盘后技能失效。专治三个反直觉坑：shutil.rmtree 删了不还簇、os.walk 比 scandir 慢 9.2 倍、DirEntry.stat 无 inode 不能去重硬链接。铁律：先判后删，删了必对账；落盘一律原子写（临时文件写完才替换，不会留下半截 JSON 毁掉上一份；索引口径是上限，卷级可用空间才是收益）；不硬编码盘符；不删用户产出和会话正文；迁移前字节校验；备份不用镜像；结构项不代跑。触发：磁盘空间裁决官、裁决官、裁决出马、先裁后删、判官、老判、先判后删。分工：与 windows-cleanup-toolkit（常规系统垃圾快清、不留判据）和 c-drive-cleanup-inspection（只读巡检、不动手）互斥——凡需先证明能不能删、删完要对账，或涉及回收站/会话残留/技能库/内存者，一律走本技能。同源 dsr-20261213",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "disk-space-reclaimer",
+      "desc_zh": "磁盘空间裁决官——先判后删、删了必对账的磁盘治理技能。只读扫描、逐项判定、删前复核、删后对账，盘满自动先清回收站；管得住禁区、认得出可再生、扛得住极端工况。"
+    },
+    {
+      "dir": "drift-guard",
+      "display_name": "生成器重跑巡检官 · 重跑会不会白干",
+      "display_name_en": "Rebuild Inspector · Will a Rerun Wipe Your Work",
+      "version": "2.2.0",
+      "description": "重跑生成器之前，先问一句：现盘里那些改好的东西，会不会被冲掉？ 源里没有、产物里有的槽位——重跑必丢，可能是已经上屏的文案；源里有、产物里空的——先别急着对齐，那可能是故意挡住内部批注的。这两种得分开看，搞反了就是事故。 还有第三种假警报：产物把同规则条目合并、其余折叠成别名表（如时区库 597 源 = 344 产物 + 253 别名），集合能还原就不是漂移；设计上就该不同的槽位用 --ignore 排掉；mtime 只说明谁最后写过，不证明谁对。 分完之后，在生成器写盘前塞一道守卫：深度键比对，产物多一个源里没有的键就停，一个文件都不写。守卫留着别删，下次它还帮你盯着。 触发词：\\\"重跑生成器会不会把改好的冲掉\\\"\\\"源和产物字段对不上\\\"\\\"这是漂移还是归一化\\\"\\\"给构建脚本加个漂移守卫\\\"。只读，不改源也不改产物；字段该不该留，你自己定。厦门牌酱油。",
+      "category": "development",
+      "source": "本机已装技能",
+      "slug": "drift-guard",
+      "desc_zh": "重跑前先查：哪些字段会被冲掉、哪些是故意空着的、哪些只是归一化不是漂移，再在写盘前插一道深度守卫。"
+    },
+    {
+      "dir": "fact-check",
+      "display_name": "事实核查与信息溯源",
+      "display_name_en": "Fact-Check",
+      "version": "1.0.0",
+      "description": "对新闻、社交媒体帖子、自媒体文章、图片、视频、截图、数据和传闻进行系统性溯源与交叉验证，输出标准结构化验真报告（判定分类 + 置信度 + 证据表 + 溯源链 + 误导手法识别）。当用户要求核查某条消息真伪、求证来源、辨别图片视频是否 AI 合成或旧闻翻炒、核验引用数据口径时使用。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "fact-check",
+      "desc_zh": "对新闻、社交媒体帖子、自媒体文章、图片、视频、截图、数据和传闻进行系统性溯源与交叉验证，输出标准结构化验真报告（判定分类 + 置信度 + 证据表 + 溯源链 + 误导手法识别）。当用户要求核查某条消息真伪、求证来源、辨别图片视频是否 AI 合成或旧闻翻炒、核验引用数据口径时使用。"
+    },
+    {
+      "dir": "fact-check-verify",
+      "display_name": "查证溯源助手",
+      "display_name_en": "Fact Check & Verify",
+      "version": "1.0.0",
+      "description": "事实核查助手——帮你核对每一条说法、数据、结论的研究依据。把模糊的'好像是这样'变成有出处的'确实如此'。适用于：写稿前的素材验证、日常刷到的热文辟谣、学术引用的真伪排查、公众号/小红书内容的事实校验、AI 生成内容的来源追溯。当用户说'帮我查一下这个说法靠不靠谱''这条消息有依据吗''这个数据从哪来的''核实一下''source check''fact check''这文章说的对吗'时触发。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "fact-check-verify",
+      "desc_zh": "事实核查助手，基于多源搜索和证据质量评估框架，对任意陈述进行核查验证，输出带出处的可信度卡片"
+    },
+    {
+      "dir": "icon-design-studio",
+      "display_name": "图标 LOGO 设计工作室",
+      "display_name_en": "Icon and Logo Design Studio",
+      "version": "1.0.0",
+      "description": "为技能、专家包、团队、产品做图标与 LOGO：先逼问甲方六个方向问题（题材/风格/用途/受众/禁用元素/尺寸背景），方向不定绝不动手生成；方向确定后出方向矩阵与系列三选一，用会话内图像生成工具实作成真图，再用规格校验脚本核尺寸与体积（如专家头像 512×512 且不超过 500KB）。触发词：做图标、设计 LOGO、画头像、出图标三选一、系列图标、包图标设计。不触发：文章配图、照片美化、视频生成、不涉图标交付的普通图像生成。",
+      "category": "content",
+      "source": "本机已装技能",
+      "slug": "icon-design-studio",
+      "desc_zh": "图标与 LOGO 设计：先逼问六个方向问题再动手，方向矩阵+系列三选一，图像生成工具实作，规格校验脚本核尺寸体积，无生成工具时降级出设计规格书。"
+    },
+    {
+      "dir": "kb-corpus-pipeline",
+      "display_name": "凤凰创壹语料知识库",
+      "display_name_en": null,
+      "version": "1.1.1",
+      "description": "凤凰创壹语料知识库（原中文名：知识库与语料库加工入库流水线；生产侧，非写稿侧）。当用户要求\"新增/补充知识库内容\"、\"裁决参数入库\"、\"把资料提炼进知识库\"、\"语料入库/语料清洗分级\"、\"建/补语料库\"、\"修知识库唯一性\"、\"防止引用歧义/路径依赖\"、\"公众号/网络语料采集\"、\"术语替换合规扫描\"、\"他厂语料边界标注\"、\"语料能不能引用/可复用性分级/倾向词处置\"时使用。覆盖两条独立流水线——知识库（唯一事实源，_source→构建→校验→对外版）与语料库（措辞素材源，采集→清洗→分级→可复用性裁决→台账→主库）——共用一套治理铁律。写新闻稿/方案/PPT 成稿请用 phoenix-content-studio；本技能只管\"怎么把内容安全地加工进库\"。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "kb-corpus-pipeline",
+      "desc_zh": null
+    },
+    {
+      "dir": "lossless-compactor",
+      "display_name": "数据件压缩法医 · 压缩后怎么证明数据没被改",
+      "display_name_en": "Data Autopsist · Prove Nothing Changed After Minify",
+      "version": "2.3.1",
+      "description": "把 .js/.json 数据件无损压缩（minify），再拿机器证据证明数据没被偷改。同类技能只做格式化/压缩/校验合法性，没人回答\\\"压完怎么证明没改\\\"——这是本技能独有的位置。光比字节数没用：\\\"山楂（药用）\\\"改成\\\"山楂（干制）\\\"，字节一模一样，内容早变了，只有 sha16 哈希和三证抓得住。三证递进：deep equal（数据是不是还是原来那份）、剥空白逐字节比对（除了删空白还有没有别的改动）、数字 token 多重集（1.40 有没有偷偷变成 1.4）。三道保险：①不绿不落盘——三证不过关不写盘，原文件一个字节不动，失败即回滚；②词法模式（lex）——1.40/1e3 这类写死格式的文件照压，字面量一个字符不改，治 JSON 数字精度丢失，auto 自动降档兜底；③两向重放（幂等）——反过来再压一遍逐字节复现才算数，压完的 .js 连 module.exports 声明都原样保留，require 照常用。真实样本实测：缩进数据件省 27.8%–45.9%，已压缩过的文件自动换档兜底，ESM 写法干净拒绝不误伤。触发词：\\\"压缩后怎么证明数据没变\\\"\\\"字节数一样但内容变了\\\"\\\"重跑生成器把压缩打回原形了\\\"\\\"生成器还有没有源债\\\"\\\"批量压缩这批数据件\\\"\\\"字节一样但内容不对\\\"\\\"压完 require 报错了\\\"\\\"JSON 数字精度变了\\\"。只管数据件，不修语法、不做格式互转、不扫整个工程。厦门牌酱油。",
+      "category": "development",
+      "source": "本机已装技能",
+      "slug": "lossless-compactor",
+      "desc_zh": "把数据件压小，再证明没偷改——字节相等不算，哈希才算。真实样本实测省 27.8%–45.9%，已压缩过的文件自动换档兜底。"
+    },
+    {
+      "dir": "miniapp-resource-harvest",
+      "display_name": "小程序资源采集破甲",
+      "display_name_en": "MiniApp Resource Harvest",
+      "version": "1.0.1",
+      "description": "微信小程序资源采集（「破甲」）：当甲方提供本机小程序的加密包（V1MMWX 的 __APP__.wxapkg）或本地已导出的原图，要求提取图片、文案、发布时间、品类树时使用。覆盖加密包解密与解包、从脚本源码定位 API 与公开签名常量、无水印原图批量采集、断点续跑全量拉取、文案时效过滤、品类差集对齐与后台复核候选产出。",
+      "category": "coding",
+      "source": "本机已装技能",
+      "slug": "miniapp-resource-harvest",
+      "desc_zh": "微信小程序资源采集「破甲」：从加密包解出源码并定位 API 与签名常量，批量采集无水印原图、文案与品类，产出可复核的后台候选。"
+    },
+    {
+      "dir": "phoenix-content-studio",
+      "display_name": "凤凰创壹方案新闻",
+      "display_name_en": "Phoenix Content Studio",
+      "version": "1.7.2",
+      "description": "Generates Phoenix Chuangyi (厦门凤凰创壹软件有限公司) external-facing news releases and project proposals under mandatory fact-checking. Use for 凤凰创壹 news (企业新闻稿/赛事稿/培训稿/喜报) or 售前方案 (实训基地/专业群/展厅/营销方案), e.g. 写一篇凤凰创壹的新闻稿、按我们口径写赛事报道、做一份凤凰创壹方案、这份稿子按知识库核一遍. 中文触发词：凤凰创壹方案新闻、创壹新闻与方案助手、凤凰创壹内容工作台、新闻助手、写稿助手、方案助手、用凤凰创壹方案新闻写…. 库路径不写死：首次使用或迁移后先跑 scripts/resolve_sources.py 配置/自动探测知识库与语料库. Locks fact anchors, enforces single-source discipline, outputs a claim-by-claim verification table plus manual-confirmation list, applies visual-presentation rules to proposals/PPT (open layout, restrained palette, no template look). After each delivery, captures ⚠️/❌ items and user corrections as immutable EVO candidates via scripts/evo_collect.py (--add-file/--list/--resolve) so lessons survive across sessions. Not for generic companies (press-release-writer/office-proposal), company intro PPT (edtech-company-deck), or pure rendering (doc-dual-output).",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "phoenix-content-studio",
+      "desc_zh": null
+    },
+    {
+      "dir": "photo-license-intake",
+      "display_name": "图库合规入库六步链",
+      "display_name_en": "Photo License Intake",
+      "version": "1.0.0",
+      "description": "把外部图片按合规链路入库：找图 → 许可核验（只认 CC0/PD/CC BY/Pexels，禁 BY-SA/NC/ND）→ 按规格压缩（目标宽/质量/字节硬上限，剥 EXIF）→ 看图判常识与用途 → 写盘登记 → 台账同步。带确定性压缩校验脚本，图超硬上限自动降质量并如实报告。当需要为小程序/网站补充素材图、核验图片来源合法性、批量替换问题图或压缩图片到字节预算内时使用。触发词：补图、图库合规、许可核验、图片压缩、EXIF、hero 图、台账同步、替换问题图。",
+      "category": "compliance",
+      "source": "本机已装技能",
+      "slug": "photo-license-intake",
+      "desc_zh": "按六步合规链路入库外部图片：许可核验、规格压缩、看图判常识、台账同步，禁 BY-SA/NC/ND。"
+    },
+    {
+      "dir": "proof-reconcile",
+      "display_name": "素材授权审计官 · 图片有没有授权",
+      "display_name_en": "Proof Auditor · Is This Image Licensed",
+      "version": "2.3.1",
+      "description": "交付前把三样东西摆在一块对账：台账上写的、盘上放的、凭证上说的——sha256 指纹逐字节核对，机器出证据，不听口头保证。再往下一层：许可类型支不支持你要的用途、授权链走不走得到权利人。同类技能只核人工登记的字段或查条款知识，没人核盘上的实物——凭证指纹 vs 实盘逐字节是本技能独有位置，再加一张能交出去的结论单，不是只打红叉。物证环八类判定每条只落一病：一致／陈旧（图换了证没换，deep equal 口径）／漂移（凭证指错图）／无凭证／凭证缺指纹／实盘缺失（文件被删，旧版会漏判成一致）／台账缺指纹／台账残条（不许静默跳过），另扫禁项许可。许可环按版权特征库判四条：商用／署名／改编／传染，SPDX 官方 ID 与 CC 版本、地区变体一律归族，每条附条款出处；识别不了就 UNKNOWN 交人工，不臆测。授权链只认权利人页或官方经销商页——聚合站、搬运号、网盘标注的\\\"免费商用\\\"不构成授权。输出四档结论单：✅可交付／⚠️需处理／❌不可用／❓需人工确认，每件给\\\"缺口＋补救\\\"两列——缺的是哪种权利、断在哪一环、去哪补、费用形态、判赔量级。用途轴可切：同一张 CC BY-NC，编辑用途放行、商用 ❌。换证只改凭证那一页，图不动台账不动；独立复核必须换人重跑。触发词：\\\"图片有没有授权\\\"\\\"换证后凭证对不上\\\"\\\"字体来源合规吗\\\"\\\"这张图能不能商用\\\"\\\"付费图库到期还能用吗\\\"\\\"AI 训图有没有版权风险\\\"\\\"缺什么授权去哪补\\\"。只核物证、许可类型与授权链，不出法律意见。厦门牌酱油。",
+      "category": "compliance",
+      "source": "本机已装技能",
+      "slug": "proof-reconcile",
+      "desc_zh": "台账、实盘、凭证三方对账，再判许可支不支持这个用途：每件给结论、缺口与补救，机器指纹与条款出处说话。"
+    },
+    {
+      "dir": "regression-harness",
+      "display_name": "一键回归 Harness",
+      "display_name_en": "Spec-Driven Regression Harness",
+      "version": "1.0.0",
+      "description": "把技能/专家包/脚本的回归用例固化成一份 JSON 用例库 spec，一条命令跑完全部正负向用例出 PASS/FAIL 报告：零第三方依赖、每用例独立沙箱夹具自建自删、崩溃禁词必红、破坏性负向默认跳过。触发词：一键回归、回归测试、写用例库、跑回归、CI 接入回归、把测试固化成 spec、上线前回归。不触发：模型行为压测（边界用例喂给模型的那种）、包结构体检、单条手工验证。",
+      "category": "coding",
+      "source": "本机已装技能",
+      "slug": "regression-harness",
+      "desc_zh": "spec 驱动的一键回归 harness：用例库 JSON 固化 + 单命令执行 + PASS/FAIL 报告 + 机读 JSON，纯标准库零依赖，沙箱夹具自建自删，破坏性负向默认跳过。"
+    },
+    {
+      "dir": "reverse-engineer-anything",
+      "display_name": "REA 万物逆向",
+      "display_name_en": "REA Reverse Engineer Anything",
+      "version": "7.1.0",
+      "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+      "category": "coding",
+      "source": "本机已装技能",
+      "slug": "reverse-engineer-anything",
+      "desc_zh": "万物逆向（REA）：对原生二进制、托管程序、Electron/JS、打包应用、固件与浏览器目标做逆向分析，依据发行产物或运行时证据解释功能、比较版本、反编译代码并指导重建；普通源码仓库分析不使用本技能。"
+    },
+    {
+      "dir": "single-source-of-truth",
+      "display_name": "配置单一真源",
+      "display_name_en": "Single Source of Truth",
+      "version": "1.0.0",
+      "description": "|",
+      "category": "开发工具",
+      "source": "本机已装技能",
+      "slug": "single-source-of-truth",
+      "desc_zh": "同一件事的事实被写在多处、改了一处忘了另一处时，把配置收敛成唯一出处，并加一致性测试作护栏，让「只改一半」立刻红灯。含变异测试验证护栏真的会拦人。"
+    },
+    {
+      "dir": "skill-curation-assistant",
+      "display_name": "技能库整理助手",
+      "display_name_en": "Skill Curation Assistant",
+      "version": "1.0.0",
+      "description": null,
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "skill-curation-assistant",
+      "desc_zh": "WorkBuddy 技能库整理助手：自动扫描已安装技能，识别功能重叠并按“每域最优”原则归档冗余技能；同时支持从 GitHub 批量下载、安全审计并安装 PPT 等公开技能。当用户说“整理技能 / 技能断舍离 / 清理重复技能 / 功能重叠自动选择 / 从 GitHub 安装技能 / 批量安装 PPT 技能”或类似意图时触发。"
+    },
+    {
+      "dir": "skill-naming-doctor",
+      "display_name": "技能命名医生",
+      "display_name_en": "Skill and Expert Naming Doctor",
+      "version": "1.0.0",
+      "description": "给新技能、新专家、专家团起名并一次校验到位：命名红线（name 只能英文小写+连字符、付费资产中文名不超过 15 字且不得含空格特殊字符、英文展示名不超过 60 字符）、检索友好（术语轨给 AI 唤起、白话轨给人、禁混写）、系列化命名（同族统一前缀防检索分散），配套确定性校验脚本逐条判 PASS/FAIL/WARN。触发词：起名字、技能命名、专家命名、名字合不合规、检查名字、系列命名、改名合规。不触发：包结构体检、内容审核、品牌营销策划。",
+      "category": "coding",
+      "source": "本机已装技能",
+      "slug": "skill-naming-doctor",
+      "desc_zh": "技能与专家命名校验：命名红线+检索友好双轨+系列化命名，确定性脚本逐条判级，起名阶段用，判据与提交闸门同源不重复。"
+    },
+    {
+      "dir": "source-audit",
+      "display_name": "AI 产出事实核查与引用溯源",
+      "display_name_en": "Source Audit and AI-Authorship Evidence Check",
+      "version": "1.1.0",
+      "description": "Audit reports, articles and academic papers for unverifiable claims, fabricated citations and AI-authored traces. Extracts falsifiable assertions, validates DOIs and reference metadata against CrossRef and arXiv, checks link validity, then delivers an evidence-graded audit table plus a corrected draft. Use when the user asks to fact-check a draft before publishing, verify a paper's references, check whether an article or thesis shows machine-generated evidence, or says 核查一下, 是不是 AI 写的, 别编, 溯源, 查证出处, fact check, verify sources.",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "source-audit",
+      "desc_zh": "核查报告、公众号稿与论文里的数字、政策、版本和引用，追到一手来源；并逐条验证参考文献 DOI 是否真实存在、标题作者年份是否对得上，输出证据分级的审计表与可直接替换的修订稿。不猜「AI 生成概率」，只交付可复核的硬证据。"
+    },
+    {
+      "dir": "source-grading",
+      "display_name": "来源核实",
+      "display_name_en": "Source Grading",
+      "version": "1.0.0",
+      "description": "给信息来源分级并回溯原文链接。做深度研究、行业分析、竞品对比、财经要闻摘要、财报解读、公司尽调、热点追踪时，凡是需要引用外部信息的任务，都应使用本技能。用户说「来源要可靠」「要官方原文」「不要转载」「标注来源」「哪些是事实哪些是推测」「帮我核实」时必须使用。本技能不负责搜索本身，负责给搜到的东西定级、验证链接、决定能不能用。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "source-grading",
+      "desc_zh": "信息来源分级、回溯原文链接、区分事实与假设"
+    },
+    {
+      "dir": "source-reliability",
+      "display_name": "采集源采信官 · 这个网站能信吗",
+      "display_name_en": "Source Judge · Can This Site Be Trusted",
+      "version": "2.1.0",
+      "description": "信不信一条信息，别看它在哪个网站，看它自己够不够格。 四样东西齐了才算数：能回溯到原文、每条自带日期、说得出谁讲的还带具体毛病、不是转了两手的。缺一样就降级。缺逐条日期的聚合页，域名再大也不坐实；只写\\\"猕猴桃\\\"不写\\\"周至徐香\\\"，不认那个品种。 分三级：verified 能写进结论，sampled 只能当旁证，inferred 就一条线索——不许拿它下结论，更不许拿它动手。 你说\\\"这个网站能信吗\\\"\\\"这条评价能不能当证据\\\"\\\"通名能不能认品种\\\"，我来判。我只判证据够不够格，不替你采数据，也不替领域专家断真伪。厦门牌酱油。",
+      "category": "research",
+      "source": "本机已装技能",
+      "slug": "source-reliability",
+      "desc_zh": "来源不限，证据分级——一条信息能不能坐实，看它自己，不看域名。"
+    },
+    {
+      "dir": "source-traceability-check",
+      "display_name": "来源回溯与可信标注",
+      "display_name_en": "Source Traceability Check",
+      "version": "1.0.0",
+      "description": null,
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "source-traceability-check",
+      "desc_zh": "对产出中的每一条事实性结论（数据、法规条文、行情、他人观点、时间节点）标注信息来源与获取日期，并按已核实、单一来源、未能核实三级标注可信度，无法核实的条目单独列出而不混入结论。当用户提到这条数据哪来的、有什么依据、帮我核实时使用。不得为无法核实的内容补一个看似合理的来源；引用法条须注明版本并提示复核现行有效文本。"
+    },
+    {
+      "dir": "source-verify",
+      "display_name": "信源核查",
+      "display_name_en": "Source Verify",
+      "version": "1.0.0",
+      "description": "Verify the authenticity and reliability of information sources. Use when the user asks \"这是真的吗\", \"这条消息可信吗\", \"帮我核查 / 辟谣 / 查证 / 验证来源\", \"这个截图是真的吗\", \"fact check\", \"is this true\", \"verify this source\", \"source credibility\", or forwards a link, viral message, screenshot, quote, statistic, or chat record that needs provenance checking. Traces claims to primary sources, grades source reliability, tests cross-source independence, searches counter-evidence, and returns a graded verdict with confidence and unresolved gaps.",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "source-verify",
+      "desc_zh": "核查一条消息、链接、截图、引语或数据的来源真实性。做法是拆解断言、溯源到一级出处、评估信源等级、检验信源独立性、主动检索反证，最后给带证据链与置信度的分级结论，并列出未解缺口。适用于「这是真的吗」「帮我查证 / 辟谣 / 验证来源」「这个截图可信吗」「这条转发消息靠谱吗」这类请求。"
+    },
+    {
+      "dir": "system-integration-engineer",
+      "display_name": "智慧硬件集成方案大脑",
+      "display_name_en": null,
+      "version": "1.2.1",
+      "description": "智慧硬件集成方案大脑。把多厂商软硬件集成为一套\"跑得起来、验得过去、追得到责\"的系统，产出架构边界清楚、接口 Owner 唯一、验收条件可判定、实施步骤可排期的方案文档与配套矩阵，而不是泛泛的建议。适用四类活儿：一是做方案——弱电与建筑智能化（安防监控、门禁一卡通、楼控、公共广播、综合布线、动环监控）、智慧教室、机房工程的集成设计与投标技术方案；二是数字孪生——智慧园区/校园/医院的孪生体-数据-平台-应用架构、场景价值梳理与可研编制；三是拆接口——多厂商设备与平台的协议对接、接口清单、RACI 责任划分、联调窗口与验收矩阵；四是审方案——对已有方案做缺口体检，指出架构、接口、验收上的硬伤。也支持软硬件选型评估（含信创适配与合规留痕）。关键词：集成方案设计、系统集成、接口矩阵、验收矩阵、联调、systems integration、digital twin、interface ownership、acceptance criteria。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "system-integration-engineer",
+      "desc_zh": null
+    },
+    {
+      "dir": "touch-target-audit",
+      "display_name": "触达区与可用性审计",
+      "display_name_en": "Touch Target Audit",
+      "version": "1.0.0",
+      "description": "对小程序/H5 页面做触点合规与可用性静态审计：触点最小尺寸（44px/88rpx 线）、伪元素争用判据（同一元素才危险）、overflow:hidden 裁切命中区陷阱、按边界平移修正、连续条带的数学豁免口径。带确定性扫描脚本扫 wxss/wxml 可点元素尺寸。当需要排查点击热区过小、按钮难点中、伪元素图标与点击区冲突、返回路径断、空态无引导等问题，或交付前做可用性自查时使用。触发词：触点审计、点击热区、44px、命中区、伪元素争用、可用性自查、交互问题清单。",
+      "category": "development",
+      "source": "本机已装技能",
+      "slug": "touch-target-audit",
+      "desc_zh": "静态审计小程序/H5 触点尺寸与可用性：44px 线、伪元素争用、overflow 裁切、连续条带豁免。"
+    },
+    {
+      "dir": "universal-cookie-extractor",
+      "display_name": "万能 Cookie 提取器",
+      "display_name_en": "Universal Cookie Extractor",
+      "version": "1.0.0",
+      "description": "从本人浏览器一键提取 40+ 常见网站（小红书/抖音/微博/微信/阿里云/腾讯云/华为云/邮箱等）的登录态 Cookie，支持多浏览器、多格式导出与本地会话仓复用。",
+      "category": "开发工具",
+      "source": "本机已装技能",
+      "slug": "universal-cookie-extractor",
+      "desc_zh": "从本人浏览器一键提取 40+ 常见网站（小红书/抖音/微博/微信/阿里云/腾讯云/华为云/邮箱等）的登录态 Cookie，支持多浏览器、多格式导出与本地会话仓复用。"
+    },
+    {
+      "dir": "wechat-devtools-cli",
+      "display_name": "微信开发者工具 CLI 环境校准",
+      "display_name_en": "WeChat DevTools CLI Calibration",
+      "version": "1.0.0",
+      "description": "在新机器上定位并跑通微信开发者工具命令行：端口真值定位法（从工具本地存储的 JSON 里读实际端口，不信 CLI 自报值）、主程序定位（中文名 exe）、PowerShell 调用乱码属正常的判定、islogin/open/preview/upload 命令模板、IDE 打包体积与脚本统计口径的差异说明。当遇到 wait IDE port timeout、cli 连不上、找不到微信开发者工具主程序、preview 二维码出不来、或换新机要重新配自动化时使用。触发词：微信开发者工具、cli、端口、port timeout、preview、upload、islogin、开发者工具自动化。",
+      "category": "development",
+      "source": "本机已装技能",
+      "slug": "wechat-devtools-cli",
+      "desc_zh": "新机定位微信开发者工具 CLI：端口真值从本地存储读取（不信 CLI 自报）、命令模板与常见故障判定。"
+    },
+    {
+      "dir": "windows-cleanup-toolkit",
+      "display_name": "Windows系统垃圾清理",
+      "display_name_en": "Windows Disk Cleanup & Optimization",
+      "version": "1.0.0",
+      "description": "Windows 系统垃圾清理、存储空间优化与运行效率提升技能（中文名：Windows系统垃圾清理）。用于诊断 C 盘爆满与磁盘空间不足、定位空间占用大户、清理临时文件与各类缓存（用户 Temp、Windows Temp、Windows Update 下载缓存、传递优化、缩略图与图标缓存、WER 崩溃转储、浏览器与开发者缓存、Windows.old 升级残留）、安全处置 WinSxS 组件存储、回收站、休眠文件与卷影复制，并给出存储感知、DISM、TRIM、启动项、索引与监控等长效优化方案。触发场景：系统垃圾清理、C盘满了、磁盘空间不足、清理临时文件、清理 Windows 更新缓存、清空回收站、WinSxS 过大、Windows.old 删除、电脑变卡、开机变慢、优化存储空间、提高系统运行效率、磁盘清理、cleanmgr、free up disk space。所有删除默认只读诊断与 dry-run，必须逐项列出并获用户明确确认后才执行；桌面/下载/文档等个人目录为禁区，优先跨卷隔离而非永久删除。分工：本技能只做常规系统垃圾快清，不出判据、不做删后对账；需要删前判定、回收站/会话/技能库清理或卷级对账时，改用 disk-space-reclaimer（磁盘空间裁决官）。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "windows-cleanup-toolkit",
+      "desc_zh": "诊断 Windows 磁盘空间紧张并定位占用来源，清理临时文件、更新与浏览器及开发者缓存、崩溃转储和升级残留，安全处置组件存储与回收站，配套存储感知、启动项、索引、TRIM 等长效优化以提升系统运行效率。默认只读诊断与 dry-run，任何清理都需逐项确认、可回滚。"
+    },
+    {
+      "dir": "workbuddy-artifact-cleanup",
+      "display_name": "工作空间清理助手",
+      "display_name_en": "Workspace Cleanup Assistant",
+      "version": "1.3.0",
+      "description": "清理 WorkBuddy 运行产生的无用残留——会话已删除但工作目录仍保留的情况。功能一：仅当会话库明确标记已删除时，其工作目录整目录清理（含内部文件与 .workbuddy 记忆，均进回收站可恢复）；活跃会话、用户新增分组、会话库里查不到的任何目录、会话库异常一律保护/拒绝，判定完全以会话库为准、不依赖写死的分组名名单。功能二：手动清理回收站里「本技能删进去」的项目，按日志路径与 $I 元数据精确匹配，永久删除、其他回收站内容不碰。当用户提到\"清理 WorkBuddy 残留/垃圾\"\"会话删了目录还在\"\"清理无用产物\"\"清理回收站\"\"清空本技能删的东西\"\"定时任务清理目录\"等时使用本技能。",
+      "category": null,
+      "source": "本机已装技能",
+      "slug": "workbuddy-artifact-cleanup",
+      "desc_zh": "安全清理 WorkBuddy 已删除会话残留的整个工作目录（走回收站可恢复、支持定时），并可手动精确清理本技能送进回收站的项目（永久删除）。"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "网站数据爬取生成Excel",
+      "category": "coding",
+      "description": "根据用户指定的网站和数据需求，采集网页数据并生成带分析的 Excel 表格。支持列表页批量爬取、HTML表格一键导出、自动生成多sheet分析报告（数据概览、分类汇总、数值排行）。",
+      "slug": "scrape-to-excel"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "网页表格批量采集",
+      "category": "coding",
+      "description": "连接已登录浏览器，自动遍历列表与详情页，批量抓取网页表格并导出 Excel，支持断点续跑与筛选守护。",
+      "slug": "web-table-harvester"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "全能浏览器自动化",
+      "category": "coding",
+      "description": "全能浏览器自动化——系统化浏览器操作技能，覆盖四大场景：网页数据采集（一句话即可开始，批量抓取榜单、商品、资讯、招聘岗位并整理成 Excel，支持断点续采与定时执行，先试采 5 条确认结构再跑全量）、表单与后台自动化（字段映射、dry-run 演练、逐条校验、失败暂停）、平台运营自动化（公众号等内容发布流程、批量上架，默认只建草稿的安全模式）、网页变更与价格监控巡检。首轮即输出执行计划与可直接运行的配置草稿，不让用户从零填参数。内含任务分解方法论、元素定位与等待策略、采集合规红线（robots、频率控制、不绕过反爬），以及三个可直接运行的脚本。触发词：全能浏览器自动化。",
+      "slug": "quan-neng-browser"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "在线表格编辑",
+      "category": "office",
+      "description": "当用户要求处理/打开/预览/修改某个 Excel、CSV 或表格文件（提供本地路径或附件），或要求创建/制作/收集一张可填写的表格、表单或登记表（如排班值班、活动报名、会议签到、请假考勤、费用报销、物资领用、库存盘点、设备巡检、安全排查、项目风险登记、问卷调研、周报日报、数据上报、客户线索、候选人登记）时，使用本技能。在浏览器中用 SpreadJS 设计器在线编辑表格并下载填好的 xlsx，或按 Agent 提供的表单定义（字段类型：文本/数字/下拉/复选框/日期，支持必填校验）生成可填写的网格表单，逐行采集结构化记录，回传给 Agent 并落盘 JSON 与填好的 xlsx。触发关键词：制作表格、创建表格、生成表格、做表、建表、在线表格、可填写表格、表单采集、数据填报、登记表、收集排班、填表、报名登记、签到表、请假考勤、费用报销、领用登记、库存盘点、巡检记录、安全排查、问卷调查、周报收集、数据上报、客户线索、候选人登记、处理 Excel、编辑 xlsx、编辑表格文件、打开附件表格、在线预览修改表格",
+      "slug": "online-excel-editor"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "Excel数据清洗专项助手",
+      "category": "office",
+      "description": "Excel 数据清洗专项助手：去重与空值处理、分列与格式清洗、数据校验，附检索指引。",
+      "slug": "excel-data-clean"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "项目投资财务评价报告",
+      "category": "finance",
+      "description": "以头部金融与投资咨询公司水准起草项目投资财务评价报告。当用户说「写项目投资财务评价报告」「项目投资财务评价报告怎么写」「帮我出一份项目投资财务评价报告」「代写/润色项目投资财务评价报告」，或需要专业、可交付的项目投资财务评价报告时启用。不适用于其他细分（如通用调研用市场调研、单一竞品用竞品分析）。",
+      "slug": "pro-investment-analysis-project"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "仓林智库投资分析报告生成",
+      "category": "finance",
+      "description": "仓林智库投资分析报告生成。当用户提供某公司的 BP、投资建议书、尽调材料、投审资料、财务数据、路演 PPT 或项目介绍，要求写/生成/整理「投资分析报告」「投资建议书」「投审报告」「项目报告」，或要求按既有投资报告格式输出新项目时使用。把素材整理成固定骨架，按行业加载特定模块，用全黑公文式 Word 排版渲染成 .docx，全程事实说话、缺项标待补充、无 AI 腔。",
+      "slug": "canglin-investment-report"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "金融投资洞察",
+      "category": "finance",
+      "description": "金融投资市场洞察及热点股票基金分析：定期自动化生成金融市场/板块/个股/基金研报的端到端工作流，覆盖行情、龙头财务、热点基金、政策催化、操作建议与风险提示，输出 HTML 可视化研报与 Markdown 摘要。",
+      "slug": "finance-automation-report"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "个股研究框架演示工具",
+      "category": "finance",
+      "description": "输入个股代码，生成恰好 10 页研究框架演示 PDF：一句话结论+雷达、公司介绍、行业对标、消息面、三维分析、供需分析、交易测算、主力操盘、交易策略、交易计划与风险提示。全篇三级标注、情景观察措辞，仅供研究参考，不构成投资建议。",
+      "slug": "ftf-stock-research-demo"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "Wind Alice-股票交易策略",
+      "category": "finance",
+      "description": "Wind Alice 股票交易策略 CLI：生成覆盖持仓盈亏、基本面估值、技术量化、行业生态、消息事件与执行风控的结构化交易策略报告",
+      "slug": "alice-stock-trading-strategy"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "Windows 系统优化大师",
+      "category": "office",
+      "description": "电脑日常维护与优化：清理系统垃圾、释放 C 盘空间、加速开机、性能与隐私调优（电源计划、遥测、广告推送、后台应用、无用服务、自启项），并输出体检报告。当用户说「清理垃圾」「优化电脑」「电脑变慢/卡顿」「C 盘满了」「日常维护」「加速开机」「体检一下电脑」，或要求定期维护电脑时使用此技能。",
+      "slug": "windows-system-optimization-master"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "系统盘清理助手（先扫描后确认）",
+      "category": "office",
+      "description": "Windows 系统盘清理助手，支持 Windows 7/8/8.1/10/11 及 Server 2008R2 及以上。当用户说\"清理C盘\"\"C盘满了\"\"C盘空间不足\"\"C盘变红\"\"磁盘清理\"\"清理系统盘\"\"释放C盘空间\"时使用。先自动识别真实系统盘并做只读扫描，输出分级报告与拟清理清单；生成确认编号后由用户逐项确认，未确认项一律不动。删除走回收站并受路径白名单限制，配置变更先备份、失败自动回滚，确认清单带完整性令牌防篡改。",
+      "slug": "system-disk-cleanup"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "Windows 系统清理",
+      "category": "office",
+      "description": "Windows 10/11 清理与 C 盘瘦身助手。三档(快速 / 深度 / 空间盘点)均以「实测 → 判定 → 执行 → 复测」闭环运行,先测出真实占用,再清理可安全释放的部分,并报告 C 盘前后可用空间的真实净释放;GUI 指引仅作为需管理员权限或进程占用时的兜底。内置禁删清单与执行动作分级,保护个人数据与系统稳定。",
+      "slug": "windows-cleanup-skill"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "C盘清理助手Pro",
+      "category": "office",
+      "description": "Windows C 盘空间不足时的完整清理流程：占用扫描、可清理项识别、robocopy 备份、安全删除、空间验证、电源设置恢复；另支持定期巡检（平台定时任务 / Windows 任务计划只读监控，不删文件）",
+      "slug": "windows-c-drive-cleanup-pro"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "教案设计",
+      "category": "content",
+      "description": "设计完整的课堂教学教案。",
+      "slug": "lesson-plan"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "教案设计与备课｜教师",
+      "category": "content",
+      "description": "提供课题、课时和已有材料，得到目标、活动、时间与评价相互对应的教案。内置初中数学、物理样例；其他学科需提供依据并由教师审定。",
+      "slug": "beedt-k12-teacher-lesson-design"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "备课教案与教学设计",
+      "category": "content",
+      "description": "面向教师与教学设计人员，提供AI备课、课程设计、教案撰写与修改支持，以教学评一体化衔接目标、活动和评价。从主题、教学大纲或已有材料出发，完成课时与单元教学设计，梳理教学目标和重难点，设计课堂提问、问题链、分层作业、学习单与导学案，支持探究活动、跨学科设计与项目式学习（PBL）。按需将教案转课件，制作可编辑PPT课件、教学动画、交互演示、教学网页或课堂小工具。既可完成整套方案，也可只改一个目标、一段提问或一页课件；根据学习者基础、课程要求和教学条件调整内容。引用课程依据时核对适用范围，文件生成使用当前环境可用工具。",
+      "slug": "teaching-design-toolkit"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "课程设计",
+      "category": "content",
+      "description": "课程设计与培训，覆盖教案课件、题库命题与培训手册等全学科场景。",
+      "slug": "zhenglubin-ai-edu-course"
+    },
+    {
+      "source": "市场候选(未安装)",
+      "display_name": "消防安全台账助手",
+      "category": "content",
+      "description": "生成消防安全台账（防火巡查、设施维保检测、消防演练、灭火器、控制室值班、隐患整改），依据消防法/GB 25201/GB 25506/GB 50444 等公开标准做确定性合规自检；不编造法条、不替代监管、不出具法律意见。",
+      "slug": "fire-safety-doc-assistant"
+    },
+    {
+      "slug": "writing-skills",
+      "display_name": "技能撰写",
+      "display_name_en": "Writing Skills",
+      "category": "content",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "创建、编辑新技能，并在部署前验证技能确实可用。Use when creating new skills, editing existing skills, or verifying skills work before deployment.",
+      "style": "Use when 触发句置尾，覆盖创建/编辑/验证三种动作",
+      "desc_zh": "创建、编辑新技能，并在部署前验证技能确实可用。Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+      "version": "-"
+    },
+    {
+      "slug": "accessibility-engineering",
+      "display_name": "无障碍工程",
+      "display_name_en": "Accessibility Engineering",
+      "category": "coding",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "审计现有界面的 WCAG 2.2 AA 一致性并修复发现的问题。Use when auditing a page or component for accessibility.",
+      "style": "能力句(审计+修复)+标准号(WCAG 2.2 AA)+Use when 触发句",
+      "desc_zh": "审计现有界面的 WCAG 2.2 AA 一致性并修复发现的问题。Use when auditing a page or component for accessibility.",
+      "version": "-"
+    },
+    {
+      "slug": "ab-test-design",
+      "display_name": "A/B测试设计",
+      "display_name_en": "A/B Test Design",
+      "category": "research",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "设计能回答其问题的 A/B 测试。Use when asked to A/B test, experiment, split test.",
+      "style": "能力句+Use when 枚举用户原话(A/B test/experiment/split test)",
+      "desc_zh": "设计能回答其问题的 A/B 测试。Use when asked to A/B test, experiment, split test.",
+      "version": "-"
+    },
+    {
+      "slug": "ecommerce-visual-copywriting",
+      "display_name": "电商视觉文案",
+      "display_name_en": "Ecommerce Visual Copywriting",
+      "category": "content",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "为电商视觉场景产出文案：能力定位+适用平台人群+边界+合规约束，中文三段式。",
+      "style": "能力定位+适用平台人群+边界+合规约束（中文三段式）",
+      "desc_zh": "为电商视觉场景产出文案：能力定位+适用平台人群+边界+合规约束，中文三段式。",
+      "version": "-"
+    },
+    {
+      "slug": "skill-forge-evolve",
+      "display_name": "技能迭代",
+      "display_name_en": "Skill Forge Evolve",
+      "category": "developer-tools",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "基于使用反馈改进和迭代现有技能。Use when user says \"improve skill\", \"fix skill\".",
+      "style": "父名派生(skill-forge-*)+Use when 列出用户原话短语",
+      "desc_zh": "基于使用反馈改进和迭代现有技能。Use when user says \"improve skill\", \"fix skill\".",
+      "version": "-"
+    },
+    {
+      "slug": "superpowers-skill-framework",
+      "display_name": "超能力技能框架",
+      "display_name_en": "Superpowers Skill Framework",
+      "category": "developer-tools",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "技能框架与软件开发方法论的集合仓库，提供可复用的工程纪律型技能。",
+      "style": "集合仓库定位；-skills 后缀或框架名做族前缀",
+      "desc_zh": "技能框架与软件开发方法论的集合仓库，提供可复用的工程纪律型技能。",
+      "version": "-"
+    },
+    {
+      "slug": "agent-skills-production",
+      "display_name": "生产级工程技能",
+      "display_name_en": "Agent Skills Production",
+      "category": "coding",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "生产级工程技能集合，强调可维护性与工程纪律，覆盖多语言与多场景。",
+      "style": "集合仓库用定位词；单技能名遵循 领域+能力 kebab-case",
+      "desc_zh": "生产级工程技能集合，强调可维护性与工程纪律，覆盖多语言与多场景。",
+      "version": "-"
+    },
+    {
+      "slug": "skillopt",
+      "display_name": "技能文本优化器",
+      "display_name_en": "SkillOpt",
+      "category": "developer-tools",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "文本空间优化器，轨迹驱动编辑与验证门控更新。",
+      "style": "产品化工具用短词；机制词(轨迹驱动/验证门控)做差异化",
+      "desc_zh": "文本空间优化器，轨迹驱动编辑与验证门控更新。",
+      "version": "-"
+    },
+    {
+      "slug": "self-learning-skills",
+      "display_name": "自改进技能",
+      "display_name_en": "Self Learning Skills",
+      "category": "developer-tools",
+      "source": "GitHub高分样本(报告§8.5)",
+      "description": "给编码 agent 的自改进技能：识别会话中艰难走通的黄金路径，沉淀成下次可复用的技能或规则。",
+      "style": "能力句+差异化机制(黄金路径沉淀)+受众(编码 agent)",
+      "desc_zh": "给编码 agent 的自改进技能：识别会话中艰难走通的黄金路径，沉淀成下次可复用的技能或规则。",
+      "version": "-"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+ "_meta": {
+  "schema": "capacity-corpus/1",
+  "built": "2026-12-16",
+  "ttl_days": 14,
+  "sources": [
+   "wb-scan: wb_scan_merged_20261216.json（21 赛道，原始件留外部不入包）",
+   "registry-sample: cpd_sample.json（4000 条采样，原始件留外部不入包）",
+   "命名语料 naming-corpus 55 样本（36 本机已装 + 19 市场候选）经 corpus_to_tracks.py 分桶纳入蒸馏循环（9 赛道），转换件与原始样本均留 _work 不入包"
+  ],
+  "sat_min_count": 4,
+  "sat_min_cov": 0.6,
+  "mid_min_count": 2
+ },
+ "registry": {
+  "productivity": {
+   "sample_count": 453,
+   "density_pct": 11.3,
+   "top_word": "pm",
+   "top_word_coverage": 0.23,
+   "hot_downloads": 6092
+  },
+  "development": {
+   "sample_count": 403,
+   "density_pct": 10.1,
+   "top_word": "de",
+   "top_word_coverage": 0.29,
+   "hot_downloads": 11295
+  },
+  "workflow": {
+   "sample_count": 68,
+   "density_pct": 1.7,
+   "top_word": "or",
+   "top_word_coverage": 0.16,
+   "hot_downloads": 208
+  },
+  "security": {
+   "sample_count": 43,
+   "density_pct": 1.1,
+   "top_word": "ri",
+   "top_word_coverage": 0.51,
+   "hot_downloads": 2403
+  },
+  "developer-tools": {
+   "sample_count": 37,
+   "density_pct": 0.9,
+   "top_word": "er",
+   "top_word_coverage": 0.3,
+   "hot_downloads": 0
+  },
+  "testing": {
+   "sample_count": 32,
+   "density_pct": 0.8,
+   "top_word": "st",
+   "top_word_coverage": 0.62,
+   "hot_downloads": 435
+  },
+  "ai-ml": {
+   "sample_count": 29,
+   "density_pct": 0.7,
+   "top_word": "jeremy",
+   "top_word_coverage": 0.17,
+   "hot_downloads": 1244
+  },
+  "design": {
+   "sample_count": 29,
+   "density_pct": 0.7,
+   "top_word": "de",
+   "top_word_coverage": 0.38,
+   "hot_downloads": 635
+  },
+  "database": {
+   "sample_count": 25,
+   "density_pct": 0.6,
+   "top_word": "data",
+   "top_word_coverage": 0.84,
+   "hot_downloads": 1704
+  },
+  "utility": {
+   "sample_count": 25,
+   "density_pct": 0.6,
+   "top_word": "li",
+   "top_word_coverage": 0.2,
+   "hot_downloads": 0
+  },
+  "frontend": {
+   "sample_count": 22,
+   "density_pct": 0.6,
+   "top_word": "te",
+   "top_word_coverage": 0.32,
+   "hot_downloads": 1
+  },
+  "research": {
+   "sample_count": 20,
+   "density_pct": 0.5,
+   "top_word": "ar",
+   "top_word_coverage": 0.65,
+   "hot_downloads": 0
+  },
+  "utilities": {
+   "sample_count": 18,
+   "density_pct": 0.5,
+   "top_word": "il",
+   "top_word_coverage": 0.28,
+   "hot_downloads": 2149
+  },
+  "devops": {
+   "sample_count": 18,
+   "density_pct": 0.5,
+   "top_word": "opscrew",
+   "top_word_coverage": 0.22,
+   "hot_downloads": 1
+  },
+  "automation": {
+   "sample_count": 17,
+   "density_pct": 0.4,
+   "top_word": "workflow",
+   "top_word_coverage": 0.18,
+   "hot_downloads": 180
+  },
+  "documentation": {
+   "sample_count": 15,
+   "density_pct": 0.4,
+   "top_word": "en",
+   "top_word_coverage": 0.67,
+   "hot_downloads": 1332
+  },
+  "crypto": {
+   "sample_count": 15,
+   "density_pct": 0.4,
+   "top_word": "pt",
+   "top_word_coverage": 0.33,
+   "hot_downloads": 1
+  },
+  "images": {
+   "sample_count": 15,
+   "density_pct": 0.4,
+   "top_word": "ov",
+   "top_word_coverage": 1.0,
+   "hot_downloads": 0
+  }
+ },
+ "wb_tracks": [
+  {
+   "track": "表格数据清洗",
+   "candidate_count": 5,
+   "top_word": "清洗",
+   "top_word_coverage": 1.0,
+   "exemplars": [
+    "表格数据清洗与汇总助手",
+    "宜宾展鹏·表格数据清洗助手"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "Logo设计",
+   "candidate_count": 5,
+   "top_word": "Logo",
+   "top_word_coverage": 1.0,
+   "exemplars": [
+    "Logo设计",
+    "AI Logo设计·公司标志生成"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "舆情监测",
+   "candidate_count": 5,
+   "top_word": "情监",
+   "top_word_coverage": 1.0,
+   "exemplars": [
+    "全网舆情监测与竞品口碑分析助手",
+    "舆情监测助手"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "宠物喂养",
+   "candidate_count": 5,
+   "top_word": "宠物",
+   "top_word_coverage": 0.8,
+   "exemplars": [
+    "宠物护理记录表",
+    "宠物成长档案"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "汇报PPT",
+   "candidate_count": 5,
+   "top_word": "PPT",
+   "top_word_coverage": 0.6,
+   "exemplars": [
+    "述职PPT成稿助手",
+    "周报/述职一键生成工具"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "股票行情",
+   "candidate_count": 5,
+   "top_word": "股票",
+   "top_word_coverage": 0.4,
+   "exemplars": [
+    "股票行情查询",
+    "个股全维诊断"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "浏览器采集",
+   "candidate_count": 5,
+   "top_word": "浏览器自动化",
+   "top_word_coverage": 0.6,
+   "exemplars": [
+    "反爬自愈爬虫 · 抗封锁数据采集",
+    "浏览器自动化 网页采集 深度调研"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "视频字幕",
+   "candidate_count": 5,
+   "top_word": "视频",
+   "top_word_coverage": 1.0,
+   "exemplars": [
+    "短视频剪辑字幕神器：分镜表一键转字幕",
+    "视频去字幕｜美图 RoboNeo"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "合同审查",
+   "candidate_count": 5,
+   "top_word": "合同",
+   "top_word_coverage": 1.0,
+   "exemplars": [
+    "销售合同审核助手",
+    "合同起草与审核（民法典·公司法）"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "招聘简历",
+   "candidate_count": 5,
+   "top_word": "简历",
+   "top_word_coverage": 0.6,
+   "exemplars": [
+    "HR 招聘助手",
+    "招聘助手"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "电商上架",
+   "candidate_count": 5,
+   "top_word": "上架",
+   "top_word_coverage": 1.0,
+   "exemplars": [
+    "电商上架文案优化器",
+    "全能上架文案生成器"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "英语口语",
+   "candidate_count": 5,
+   "top_word": "英语",
+   "top_word_coverage": 0.6,
+   "exemplars": [
+    "英语开口陪练—情景对话—纠错与每日词卡",
+    "场景口语对练"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "开发与逆向",
+   "candidate_count": 9,
+   "top_word": null,
+   "top_word_coverage": 0.0,
+   "exemplars": [
+    "高保真架构图",
+    "图标 LOGO 设计工作室"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "登录态采集",
+   "candidate_count": 8,
+   "top_word": "采集",
+   "top_word_coverage": 0.25,
+   "exemplars": [
+    "登录态采集斥候 · 登录后才能看的数据怎么采",
+    "借身"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "磁盘清理",
+   "candidate_count": 9,
+   "top_word": "清理",
+   "top_word_coverage": 0.67,
+   "exemplars": [
+    "C盘清理与巡检",
+    "磁盘空间裁决官"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "事实核查",
+   "candidate_count": 9,
+   "top_word": "核查",
+   "top_word_coverage": 0.33,
+   "exemplars": [
+    "引用核验与证据台账",
+    "事实核查与信息溯源"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "守卫与合规",
+   "candidate_count": 7,
+   "top_word": null,
+   "top_word_coverage": 0.0,
+   "exemplars": [
+    "副本漂移检查",
+    "AI开发接力人 · 跨团接棒续跑必备"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "集成与台账",
+   "candidate_count": 2,
+   "top_word": null,
+   "top_word_coverage": 0.0,
+   "exemplars": [
+    "智慧硬件集成方案大脑",
+    "消防安全台账助手"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "表格办公",
+   "candidate_count": 2,
+   "top_word": null,
+   "top_word_coverage": 0.0,
+   "exemplars": [
+    "在线表格编辑",
+    "Excel数据清洗专项助手"
+   ],
+   "tier": "中度"
+  },
+  {
+   "track": "投资报告",
+   "candidate_count": 5,
+   "top_word": "投资",
+   "top_word_coverage": 0.6,
+   "exemplars": [
+    "项目投资财务评价报告",
+    "仓林智库投资分析报告生成"
+   ],
+   "tier": "饱和"
+  },
+  {
+   "track": "教案设计",
+   "candidate_count": 4,
+   "top_word": "教案",
+   "top_word_coverage": 0.75,
+   "exemplars": [
+    "教案设计",
+    "教案设计与备课｜教师"
+   ],
+   "tier": "饱和"
+  }
+ ]
+}

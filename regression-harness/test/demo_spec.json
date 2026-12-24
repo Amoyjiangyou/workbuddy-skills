@@ -1,0 +1,22 @@
+{
+  "name": "demo-spec",
+  "cases": [
+    {
+      "id": "A1",
+      "group": "A",
+      "desc": "正向：打印 OK 且退出 0",
+      "cmd": ["${PY}", "-c", "print('OK')"],
+      "expect_exit": 0,
+      "forbid_out": ["Traceback"],
+      "require_out": ["OK"]
+    },
+    {
+      "id": "B1",
+      "group": "B",
+      "desc": "负向：参数守卫退出 2 属设计行为",
+      "cmd": ["${PY}", "-c", "import sys; sys.exit(2)"],
+      "expect_exit": 2,
+      "forbid_out": ["Traceback"]
+    }
+  ]
+}
