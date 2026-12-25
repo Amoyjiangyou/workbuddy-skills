@@ -10,11 +10,13 @@ Production-grade skills (agent toolkits) for WorkBuddy / Claude-compatible codin
 
 ```bash
 # Install the whole collection
-npx skillsadd Amoyjiangyou/workbuddy-skills
+npx skills add Amoyjiangyou/workbuddy-skills
 
 # Or install a single skill
-npx skillsadd Amoyjiangyou/workbuddy-skills/skill-naming-doctor
+npx skills add Amoyjiangyou/workbuddy-skills/skill-naming-doctor
 ```
+
+Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, Cline, Trae and 60+ other agents (`--agent` flag).
 
 ## Skills
 
@@ -38,11 +40,13 @@ npx skillsadd Amoyjiangyou/workbuddy-skills/skill-naming-doctor
 
 ```bash
 # 安装全部技能
-npx skillsadd Amoyjiangyou/workbuddy-skills
+npx skills add Amoyjiangyou/workbuddy-skills
 
 # 或安装单个技能
-npx skillsadd Amoyjiangyou/workbuddy-skills/skill-naming-doctor
+npx skills add Amoyjiangyou/workbuddy-skills/skill-naming-doctor
 ```
+
+支持 Claude Code、Cursor、Codex、OpenCode、Windsurf、Cline、Trae 等 60+ 智能体（用 `--agent` 指定）。
 
 ## 技能清单
 
