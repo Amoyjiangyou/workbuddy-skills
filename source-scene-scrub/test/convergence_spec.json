@@ -1,0 +1,88 @@
+{
+  "asset": "source-scene-scrub",
+  "standard": "skill-dev-standard v1.3.0 Step 4.5",
+  "baseline_rules": 8,
+  "current_rules": 8,
+  "note": "判据规则数=检查器判据机制数（scan 3 + apply 4 + taxonomy 1），非词表词条数、不含 ab_eval 量化验证工具。判据外置为数据，新增写法只改词表/清单不改脚本。本轮只把已有判据显式化进规格，未新增判据机制，baseline=current=8（持平）。",
+  "bad_kinds": [
+    {
+      "id": "B1",
+      "name": "漏扫",
+      "definition": "源项目痕迹存在却未被扫描器报出",
+      "rules": [
+        {
+          "id": "R-scan-walk",
+          "mechanism": "scan.py:scan() os.walk 全包遍历，逐行 lower() 子串匹配词表；空文件 readlines() 返回空列表不报错",
+          "covers": ["B1×文本", "B1×超长", "B1×大小写英文", "B1×空"],
+          "source": "scripts/scan.py"
+        },
+        {
+          "id": "R-scan-skip",
+          "mechanism": "scan.py:SKIP_EXT/SKIP_DIR 显式跳过二进制与缓存目录，UnicodeDecodeError 计入 skipped 不静默",
+          "covers": ["B1×二进制", "B1×非UTF8"],
+          "source": "scripts/scan.py"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "误报",
+      "definition": "公共术语或语法结构被误判为源项目痕迹",
+      "rules": [
+        {
+          "id": "R-scan-shebang",
+          "mechanism": "scan.py:line_context() shebang 行跳过，避免解释器路径中的词被误判",
+          "covers": ["B2×shebang", "B2×函数实参"],
+          "source": "scripts/scan.py"
+        },
+        {
+          "id": "R-taxonomy-triage",
+          "mechanism": "references/trace-taxonomy.md 真假分流三档（真残留/假阳性/裁决保留），命中不等于该删",
+          "covers": ["B2×通用词", "B2×署名裁决保留"],
+          "source": "references/trace-taxonomy.md"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "误改",
+      "definition": "替换动作把文件改坏、部分写盘或命中数失配仍落盘",
+      "rules": [
+        {
+          "id": "R-apply-expect",
+          "mechanism": "apply.py:validate() 全量校验所有 expect，任一失配则 0 文件写盘",
+          "covers": ["B3×命中数失配", "B3×部分写盘"],
+          "source": "scripts/apply.py"
+        },
+        {
+          "id": "R-apply-exact",
+          "mechanism": "apply.py 精确串替换（非正则），不碰 shebang/函数实参/中文句子",
+          "covers": ["B3×shebang改坏", "B3×函数实参改坏", "B3×中文吞句"],
+          "source": "scripts/apply.py"
+        },
+        {
+          "id": "R-apply-backup",
+          "mechanism": "apply.py:backup() 落盘前整包备份到包外目录",
+          "covers": ["B3×不可回滚"],
+          "source": "scripts/apply.py"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "锚漂移",
+      "definition": "改脚本后 md5 锚未同步，跨机一致性检测误报",
+      "rules": [
+        {
+          "id": "R-apply-anchor",
+          "mechanism": "apply.py:recompute_anchors() 重算目标脚本 md5 写回锚行，命中≠1 则跳过并告警",
+          "covers": ["B4×锚未重算", "B4×锚行重复"],
+          "source": "scripts/apply.py"
+        }
+      ]
+    }
+  ],
+  "dimensions": {
+    "性质": ["文本", "二进制", "非UTF8", "空", "超长", "大小写英文", "shebang", "函数实参", "通用词", "署名裁决保留", "命中数失配", "部分写盘", "shebang改坏", "函数实参改坏", "中文吞句", "不可回滚", "锚未重算", "锚行重复"]
+  }
+}

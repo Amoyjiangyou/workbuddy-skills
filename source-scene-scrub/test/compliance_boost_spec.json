@@ -1,0 +1,88 @@
+{
+  "asset": "compliance-boost",
+  "standard": "skill-dev-standard v1.3.0 Step 4.5",
+  "baseline_rules": 8,
+  "current_rules": 8,
+  "note": "合规补强检查器专属收敛规格。规则数=判据机制数（B1字段结构面5 + B2豁免面1 + B3脱敏面1 + B4边界面1=8），不随夹具条数增长。本轮把已有判据显式化，未新增机制，baseline=current=8（持平）。与 source-scene-scrub 主规格正交，两规格共用 convergence_check.py 按 asset 分派。首轮误写 9 被验收器的 current_rules 与实际规则数漂移判据抓到并修正——该判据非假通过。",
+  "bad_kinds": [
+    {
+      "id": "B1",
+      "name": "漏检",
+      "definition": "平台上架硬伤存在却未被报出",
+      "rules": [
+        {
+          "id": "R-cb-required",
+          "mechanism": "compliance_boost.py:parse_frontmatter() + REQUIRED_FIELDS 九项逐项校验，空值即硬伤",
+          "covers": ["B1×缺字段", "B1×空值"],
+          "source": "scripts/compliance_boost.py"
+        },
+        {
+          "id": "R-cb-format",
+          "mechanism": "compliance_boost.py:KNABAB 正则校验 name kebab-case",
+          "covers": ["B1×name格式"],
+          "source": "scripts/compliance_boost.py"
+        },
+        {
+          "id": "R-cb-length",
+          "mechanism": "compliance_boost.py:展示名长度(中文≤15/英文≤60)与字符集合法性校验",
+          "covers": ["B1×超长", "B1×非法字符"],
+          "source": "scripts/compliance_boost.py"
+        },
+        {
+          "id": "R-cb-dualtrack",
+          "mechanism": "compliance_boost.py:description_en 纯 ASCII + description 触发词/边界句检查",
+          "covers": ["B1×英文混中文", "B1×触发词缺失"],
+          "source": "scripts/compliance_boost.py"
+        },
+        {
+          "id": "R-cb-structure",
+          "mechanism": "compliance_boost.py:check_structure() 目录层级>1层 + F12 文件名安全(连续点/尾点/非法字符/保留名)",
+          "covers": ["B1×层级超限", "B1×连续点", "B1×尾点", "B1×非法字符文件名"],
+          "source": "scripts/compliance_boost.py"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "误报",
+      "definition": "占位符/注释等合规写法被误判为凭据硬伤",
+      "rules": [
+        {
+          "id": "R-cb-exempt",
+          "mechanism": "compliance_boost.py:check_secret_hints() 占位符(PLACEHOLDER_HINTS)与注释行豁免",
+          "covers": ["B2×占位符误报", "B2×注释误报"],
+          "source": "scripts/compliance_boost.py"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "泄密",
+      "definition": "检查报告把凭据原值回显出去",
+      "rules": [
+        {
+          "id": "R-cb-redact",
+          "mechanism": "compliance_boost.py:check_secret_hints() 只计 hits 与 文件:行号，绝不读取/输出命中内容",
+          "covers": ["B3×原值回显"],
+          "source": "scripts/compliance_boost.py"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "越界",
+      "definition": "把 advisory 误判为硬拦，或抢了 gate_check 的 A 类判定权",
+      "rules": [
+        {
+          "id": "R-cb-boundary",
+          "mechanism": "compliance_boost.py:凭据类 finding 一律 advisory + report.boundary 明示互指 gate_check",
+          "covers": ["B4×越界硬拦", "B4×重复判据"],
+          "source": "scripts/compliance_boost.py"
+        }
+      ]
+    }
+  ],
+  "dimensions": {
+    "性质": ["缺字段", "空值", "name格式", "超长", "非法字符", "英文混中文", "触发词缺失", "层级超限", "连续点", "尾点", "非法字符文件名", "占位符误报", "注释误报", "原值回显", "越界硬拦", "重复判据"]
+  }
+}

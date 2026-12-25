@@ -1,0 +1,25 @@
+{
+  "_说明": "替换清单模板。每处必须写 expect（预期命中数）——执行器先全量校验所有 expect，任一不符则 0 文件写盘。old 必须是精确串，不用正则。改脚本本体后须在 md5锚 段重算锚。",
+  "替换": [
+    {
+      "file": "agents/compliance-precheck.md",
+      "pairs": [
+        {"old": "整果可辨；按品种常识判成熟，不按颜色一刀切", "new": "主体可辨；按对象常识判用途，不按单一颜色一刀切", "expect": 1}
+      ]
+    },
+    {
+      "file": "scripts/gate_check.py",
+      "pairs": [
+        {"old": "水果团", "new": "来源项目", "expect": 8}
+      ]
+    }
+  ],
+  "md5锚": [
+    {
+      "file": "scripts/compress_photo.py",
+      "anchor": "state/anchors.md",
+      "line_contains": "compress_photo.py",
+      "note": "团内脱敏版（去 hero 默认值）"
+    }
+  ]
+}
